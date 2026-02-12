@@ -219,7 +219,7 @@ async def async_setup_entry(
             continue
 
         entity = InverterNumberEntity(device_info, description, inverter, current_value)
-        # Set the max value of grid_export_limit (W version)
+        # Set the max value of grid_export_limit and ems_power_limit (W version)
         if (
             description.key in ("grid_export_limit", "ems_power_limit")
             and description.native_unit_of_measurement == UnitOfPower.WATT
